@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusantara Restorant</title>
+<meta name="description" content="Nusantara Restorant: minuman segar, pasta, steak, dan camilan. Pesan lewat WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#beranda" class="logo">Nusantara<small>Restorant</small></a>
+  <nav id="links">
+    <a href="#kategori">Kategori</a><a href="#favorit">Favorit</a><a href="#menu">Menu</a><a href="#cerita">Cerita</a><a href="#kontak">Reservasi</a>
+  </nav>
+  <button class="cart-btn" id="openCart">Keranjang <b id="count">0</b></button>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="hero-text">
+    <p class="eyebrow">Santap. Segar. Kembali lagi.</p>
+    <h1>Lebih dari<br>Sekadar Makan</h1>
+    <p>Dimasak dengan teliti, disajikan dengan hangat.</p>
+    <a href="#menu" class="btn">Lihat Menu →</a>
+    <div class="slide-nav">
+      <span><span id="slideNo">01</span> — 03</span>
+      <button id="prev" aria-label="Sebelumnya">←</button>
+      <button id="next" aria-label="Berikutnya">→</button>
+    </div>
+  </div>
+  <div class="hero-cup"><img id="heroImg" src="img/mango-cut.webp" alt="Mango Cloud"><div class="wood"></div></div>
+  <div class="special">
+    <p>Spesial Hari Ini</p>
+    <h2 id="heroName">Mango Cloud</h2>
+    <ul id="heroList"></ul>
+    <div class="buy"><strong id="heroPrice"></strong><button class="btn light" id="heroAdd">+ Keranjang</button></div>
+  </div>
+</section>
+
+<section class="cats" id="kategori">
+  <div class="cats-head">
+    <p class="eyebrow">Jelajahi</p>
+    <h2>Menu Kami</h2>
+    <p>Temukan pilihan favorit Anda.</p>
+    <a href="#menu" class="link">Semua menu →</a>
+  </div>
+  <div class="cat-grid">
+    <button class="cat c1" data-go="minuman"><img src="img/kopi.jpg" alt=""><span>Minuman →</span></button>
+    <button class="cat c2" data-go="pasta"><img src="img/penne.jpg" alt=""><span>Pasta →</span></button>
+    <button class="cat c3" data-go="utama"><img src="img/steak.jpg" alt=""><span>Hidangan Utama →</span></button>
+    <button class="cat c4" data-go="camilan"><img src="img/waffle.jpg" alt=""><span>Camilan →</span></button>
+  </div>
+</section>
+
+<section class="fav wave" id="favorit">
+  <div class="fav-head">
+    <h2>Favorit<br>Pelanggan</h2>
+    <p>Pilihan segar andalan kami.</p>
+    <a href="#menu" class="btn light">Lihat Semua →</a>
+  </div>
+  <div class="fav-grid" id="favGrid"></div>
+</section>
+
+<section class="menu" id="menu">
+  <p class="eyebrow">Daftar Lengkap</p>
+  <h2>Pilih Sesuka Hati</h2>
+  <div class="tabs" id="tabs">
+    <button data-f="semua" class="on">Semua</button><button data-f="minuman">Minuman</button><button data-f="pasta">Pasta</button><button data-f="utama">Hidangan Utama</button><button data-f="camilan">Camilan</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="story" id="cerita">
+  <div>
+    <p class="eyebrow">Cerita Kami</p>
+    <h2>Tempat dengan<br>Rasa Kebersamaan</h2>
+    <p>Di jantung kota, Nusantara Restorant adalah ruang untuk beristirahat, berbagi meja, dan merasa seperti di rumah. Interior kayu dan bata yang hangat menemani setiap hidangan.</p>
+    <a href="#kontak" class="btn">Pesan Meja →</a>
+  </div>
+  <div class="photos">
+    <img class="polaroid p1" src="img/interior.jpg" alt="Ruang makan dengan kayu dan bata">
+    <img class="polaroid p2" src="img/exterior.jpg" alt="Teras restoran pada malam hari">
+  </div>
+</section>
+</main>
+
+<footer id="kontak">
+  <div>
+    <a href="#beranda" class="logo">Nusantara<small>Restorant</small></a>
+    <p>Jl. Contoh No. 1, Kota Anda<br>Buka setiap hari, 10.00 – 22.00</p>
+  </div>
+  <form id="reserve">
+    <h3>Reservasi Meja</h3>
+    <input id="rName" placeholder="Nama Anda" aria-label="Nama Anda" required>
+    <input id="rDate" type="datetime-local" aria-label="Tanggal dan jam" required>
+    <input id="rPax" type="number" min="1" max="50" placeholder="Jumlah orang" aria-label="Jumlah orang" required>
+    <button class="btn">Kirim via WhatsApp →</button>
+  </form>
+  <p class="copy">© 2026 Nusantara Restorant</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang" inert>
+  <div class="drawer-head"><h3>Pesanan Anda</h3><button id="closeCart" aria-label="Tutup">✕</button></div>
+  <ul id="cartList"></ul>
+  <div class="total"><span>Total</span><strong id="total"></strong></div>
+  <button class="btn" id="checkout">Pesan via WhatsApp →</button>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
